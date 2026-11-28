@@ -1,0 +1,6 @@
+{
+  "name": "PropSure AI",
+  "description": "Smart & Trustworthy Real Estate Decision Assistant with AI fair price estimation, multi-factor property scoring, risk analysis, document checklists, true cost calculation, interactive maps, and role-based buyer/seller workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,389 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account profile with first-login customer/seller role and saved preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "seller"]
+        },
+        "preferredCity": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "darkMode": {
+          "type": "boolean"
+        },
+        "savedPropertyIds": {
+          "type": "array",
+          "description": "Bounded list of saved property IDs (max 50)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "savedPropertyIds", "createdAt", "updatedAt"]
+    },
+    "PropertyListing": {
+      "title": "PropertyListing",
+      "description": "Real estate listing published by a verified seller with required estate imagery and coordinates.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "address": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "listingType": {
+          "type": "string",
+          "enum": ["sale", "rent"]
+        },
+        "propertyCategory": {
+          "type": "string",
+          "enum": ["modern", "heritage", "penthouse", "eco", "loft", "coastal"]
+        },
+        "price": {
+          "type": "number"
+        },
+        "areaSqFt": {
+          "type": "number"
+        },
+        "bedrooms": {
+          "type": "integer"
+        },
+        "bathrooms": {
+          "type": "integer"
+        },
+        "yearBuilt": {
+          "type": "integer"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "1 to 6 estate image URLs or data URIs."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["available", "reserved", "sold"]
+        },
+        "aiScore": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "sellerId",
+        "sellerName",
+        "title",
+        "address",
+        "city",
+        "listingType",
+        "propertyCategory",
+        "price",
+        "areaSqFt",
+        "bedrooms",
+        "bathrooms",
+        "yearBuilt",
+        "lat",
+        "lng",
+        "imageUrls",
+        "description",
+        "status",
+        "aiScore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PropertyAnalysis": {
+      "title": "PropertyAnalysis",
+      "description": "Saved AI property valuation, risk, location, and report record for a user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "propertyTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "listingType": {
+          "type": "string",
+          "enum": ["sale", "rent"]
+        },
+        "askingPrice": {
+          "type": "number"
+        },
+        "fairPriceLow": {
+          "type": "number"
+        },
+        "fairPriceHigh": {
+          "type": "number"
+        },
+        "overallScore": {
+          "type": "integer"
+        },
+        "locationScore": {
+          "type": "integer"
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["low", "moderate", "high"]
+        },
+        "reportSummary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 3000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "propertyTitle",
+        "city",
+        "listingType",
+        "askingPrice",
+        "fairPriceLow",
+        "fairPriceHigh",
+        "overallScore",
+        "locationScore",
+        "riskLevel",
+        "reportSummary",
+        "createdAt"
+      ]
+    },
+    "PropertyOrder": {
+      "title": "PropertyOrder",
+      "description": "Escrow reservation or rental deposit order with secure payment reference.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "propertyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "propertyTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "buyerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["card", "bank_transfer", "upi"]
+        },
+        "paymentReference": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["escrow_held", "inspection_scheduled", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "propertyId",
+        "propertyTitle",
+        "buyerId",
+        "buyerName",
+        "sellerId",
+        "amount",
+        "paymentMethod",
+        "paymentReference",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Real-time notification for order updates, payment confirmations, and inspection schedules.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 500
+        },
+        "type": {
+          "type": "string",
+          "enum": ["order_created", "payment_confirmed", "status_updated", "price_alert"]
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "recipientId", "actorId", "title", "message", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile storing customer/seller role and saved preferences."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/PropertyListing" },
+      "description": "Publicly readable real estate listings authored by sellers."
+    },
+    "/analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/PropertyAnalysis" },
+      "description": "Private saved AI property decision reports owned by a user."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/PropertyOrder" },
+      "description": "Property reservation and escrow payment records shared strictly between buyer and seller."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Real-time notifications scoped strictly to recipientId."
+    }
+  }
+}
